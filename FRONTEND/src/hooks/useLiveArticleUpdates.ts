@@ -1,5 +1,7 @@
 import * as React from "react";
 
+import { apiUrl, wsBaseUrl } from "../services/api";
+
 type LiveUpdatesParams = {
 	since: Date | null;
 	category?: string;
@@ -26,7 +28,7 @@ function buildNewCountUrl(params: {
 	if (params.source) sp.set("source", params.source);
 	if (params.sentiment) sp.set("sentiment", params.sentiment);
 	if (params.search) sp.set("search", params.search);
-	return `http://localhost:5050/articles/new-count?${sp.toString()}`;
+	return apiUrl(`/articles/new-count?${sp.toString()}`);
 }
 
 export function useLiveArticleUpdates(params: LiveUpdatesParams): LiveUpdatesResult {
@@ -106,7 +108,7 @@ export function useLiveArticleUpdates(params: LiveUpdatesParams): LiveUpdatesRes
 			}
 
 			try {
-				ws = new WebSocket("ws://localhost:5050/ws");
+				ws = new WebSocket(`${wsBaseUrl()}/ws`);
 			} catch {
 				startPolling();
 				return;

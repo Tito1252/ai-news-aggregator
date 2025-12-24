@@ -1,6 +1,7 @@
 import * as React from "react";
 
 import type { Article } from "../types/article";
+import { apiUrl } from "../services/api";
 
 type ApiArticle = Omit<Article, "publishedAt" | "createdAt" | "updatedAt"> & {
 	publishedAt: string;
@@ -81,7 +82,7 @@ export function useArticles(params?: UseArticlesParams): UseArticlesResult {
 			setLoading(true);
 			setError(null);
 			try {
-				const response = await fetch(`http://localhost:5050/articles${queryString}`, {
+				const response = await fetch(apiUrl(`/articles${queryString}`), {
 					signal: controller.signal,
 				});
 

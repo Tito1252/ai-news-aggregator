@@ -14,7 +14,19 @@ async function bootstrap() {
 	await testDatabaseConnection();
 
 	const app = express();
-	app.use(cors());
+	app.use(
+		cors({
+			origin: (origin, cb) => {
+				// Allow non-browser clients (curl, server-to-server).
+				if (!origin) return cb(null, true);
+
+				const allowedLocal = /^http:\/\/localhost:(5173|5174|5175|5176|3000|5050)$/.test(origin);
+				const allowedVercel = /^https:\/\/.*\.vercel\.app$/.test(origin);
+				const allowed = allowedLocal || allowedVercel;
+				cb(null, allowed);
+			},
+		})
+	);
 	app.use(express.json());
 
 	app.get("/health", (_req, res) => {

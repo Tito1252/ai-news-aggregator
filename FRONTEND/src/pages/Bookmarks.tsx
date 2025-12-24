@@ -3,6 +3,7 @@ import * as React from "react";
 import { ArticleCard } from "../components/features/ArticleCard";
 import { ArticlePreviewModal } from "../components/features/ArticlePreviewModal";
 import { useBookmarks } from "../context/BookmarkContext";
+import { apiUrl } from "../services/api";
 import type { Article } from "../types/article";
 
 type ApiArticle = Omit<Article, "publishedAt" | "createdAt" | "updatedAt"> & {
@@ -57,7 +58,7 @@ export default function BookmarksPage() {
 			try {
 				const responses = await Promise.all(
 					bookmarkedIds.map((id) =>
-						fetch(`http://localhost:5050/articles/${id}`, { signal: controller.signal })
+						fetch(apiUrl(`/articles/${id}`), { signal: controller.signal })
 					)
 				);
 

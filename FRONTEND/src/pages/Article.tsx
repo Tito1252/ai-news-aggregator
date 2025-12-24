@@ -2,6 +2,7 @@ import * as React from "react";
 import { useNavigate, useParams } from "react-router-dom";
 
 import type { Article } from "../types/article";
+import { apiUrl } from "../services/api";
 
 type ApiArticle = Omit<Article, "publishedAt" | "createdAt" | "updatedAt"> & {
 	publishedAt: string;
@@ -66,7 +67,7 @@ export default function ArticlePage() {
 			setLoading(true);
 			setError(null);
 			try {
-				const response = await fetch(`http://localhost:5050/articles/${id}`, {
+				const response = await fetch(apiUrl(`/articles/${id}`), {
 					signal: controller.signal,
 				});
 				if (!response.ok) {

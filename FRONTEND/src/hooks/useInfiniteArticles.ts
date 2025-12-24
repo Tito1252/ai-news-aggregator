@@ -1,6 +1,7 @@
 import * as React from "react";
 
 import type { Article } from "../types/article";
+import { apiUrl } from "../services/api";
 
 type ApiArticle = Omit<Article, "publishedAt" | "createdAt" | "updatedAt"> & {
 	publishedAt: string;
@@ -153,7 +154,7 @@ export function useInfiniteArticles(params: UseInfiniteArticlesParams): UseInfin
 					search: params.search,
 				});
 
-				const response = await fetch(`http://localhost:5050/articles${query}`, {
+				const response = await fetch(apiUrl(`/articles${query}`), {
 					signal: controller.signal,
 				});
 
