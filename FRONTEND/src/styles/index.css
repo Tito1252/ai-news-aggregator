@@ -1,0 +1,244 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=JetBrains+Mono:wght@400;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Design tokens */
+:root {
+	color-scheme: dark;
+
+	/* Typography */
+	--font-sans: "Inter", system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+	--font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+		"Liberation Mono", "Courier New", monospace;
+
+	/* Primary */
+	--color-bg: #0a0e17;
+	--color-surface: #1a1f2e;
+	--color-border: #2d3548;
+
+	/* Accent */
+	--color-primary: #8b5cf6;
+	--color-primary-hover: #7c3aed;
+
+	/* Text */
+	--color-text: #e2e8f0;
+	--color-text-muted: #94a3b8;
+
+	/* Semantic */
+	--color-positive: #10b981;
+	--color-neutral: #64748b;
+	--color-negative: #ef4444;
+
+	/* Spacing */
+	--space-0: 0;
+	--space-2xs: 0.125rem;
+	--space-xs: 0.25rem;
+	--space-sm: 0.5rem;
+	--space-md: 1rem;
+	--space-lg: 1.5rem;
+	--space-xl: 2rem;
+	--space-2xl: 3rem;
+	--space-3xl: 4rem;
+
+	/* Spacing aliases (numeric scale) */
+	--space-1: var(--space-2xs);
+	--space-2: var(--space-xs);
+	--space-3: var(--space-sm);
+	--space-4: var(--space-md);
+	--space-6: var(--space-lg);
+	--space-8: var(--space-xl);
+}
+
+/* Light theme overrides (applied via document.documentElement.dataset.theme) */
+[data-theme="light"] {
+	color-scheme: light;
+
+	--color-bg: #f8fafc;
+	--color-surface: #ffffff;
+	--color-border: #e2e8f0;
+
+	--color-text: #0f172a;
+	--color-text-muted: #475569;
+}
+
+/* Smooth theme transitions */
+html,
+body {
+	transition: background-color 200ms ease, color 200ms ease;
+}
+
+* {
+	transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html,
+	body,
+	* {
+		transition: none !important;
+	}
+}
+
+html,
+body {
+	height: 100%;
+}
+
+body {
+	margin: 0;
+	background: var(--color-bg);
+	color: var(--color-text);
+	font-family: var(--font-sans);
+	font-weight: 400;
+}
+
+/* Loading polish */
+@keyframes ai-skeleton-shimmer {
+	0% {
+		background-position: 200% 0;
+	}
+	100% {
+		background-position: -200% 0;
+	}
+}
+
+@keyframes ai-skeleton-pulse {
+	0%,
+	100% {
+		opacity: 1;
+	}
+	50% {
+		opacity: 0.85;
+	}
+}
+
+@keyframes ai-spinner {
+	0% {
+		transform: rotate(0deg);
+	}
+	100% {
+		transform: rotate(360deg);
+	}
+}
+
+@keyframes ai-new-item {
+	0% {
+		opacity: 0;
+		filter: brightness(1.18) saturate(1.05);
+	}
+	100% {
+		opacity: 1;
+		filter: none;
+	}
+}
+
+.ai-skeleton-pulse {
+	animation: ai-skeleton-pulse 1.2s ease-in-out infinite;
+}
+
+.ai-skeleton-shimmer {
+	background-image: linear-gradient(
+		90deg,
+		color-mix(in srgb, var(--color-border) 55%, transparent) 0%,
+		color-mix(in srgb, var(--color-primary) 12%, transparent) 45%,
+		color-mix(in srgb, var(--color-border) 55%, transparent) 100%
+	);
+	background-size: 400% 100%;
+	animation: ai-skeleton-shimmer 1.35s ease-in-out infinite;
+}
+
+.ai-fade {
+	opacity: 0;
+	transition: opacity 220ms ease;
+}
+
+.ai-fade.ai-fade--in {
+	opacity: 1;
+}
+
+.ai-new-item {
+	animation: ai-new-item 420ms ease-out both;
+}
+
+/* Modal */
+.ai-modal-overlay {
+	position: fixed;
+	inset: 0;
+	background: color-mix(in srgb, var(--color-bg) 55%, transparent);
+	backdrop-filter: blur(10px);
+	-webkit-backdrop-filter: blur(10px);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: var(--space-xl);
+	opacity: 0;
+	transition: opacity 180ms ease;
+	z-index: 50;
+}
+
+.ai-modal-overlay.ai-modal-overlay--open {
+	opacity: 1;
+}
+
+.ai-modal-dialog {
+	width: min(54rem, 100%);
+	max-height: min(80vh, 46rem);
+	overflow: auto;
+	border-radius: calc(var(--space-md) + var(--space-xs));
+	padding: var(--space-xl);
+	border: 1px solid;
+	border-color: color-mix(in srgb, var(--color-border) 75%, transparent);
+	background: linear-gradient(
+		135deg,
+		color-mix(in srgb, var(--color-surface) 92%, transparent),
+		color-mix(in srgb, var(--color-surface) 78%, transparent)
+	);
+	box-shadow: 0 0 0 1px color-mix(in srgb, var(--color-border) 70%, transparent) inset;
+	transform: translateY(8px) scale(0.98);
+	opacity: 0;
+	transition: transform 180ms ease, opacity 180ms ease;
+}
+
+.ai-modal-dialog.ai-modal-dialog--open {
+	transform: translateY(0) scale(1);
+	opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.ai-skeleton-pulse,
+	.ai-skeleton-shimmer {
+		animation: none !important;
+	}
+	.ai-spinner {
+		animation: none !important;
+	}
+	.ai-new-item {
+		animation: none !important;
+	}
+	.ai-fade {
+		transition: none !important;
+	}
+	.ai-modal-overlay,
+	.ai-modal-dialog {
+		transition: none !important;
+	}
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+	font-family: var(--font-sans);
+	font-weight: 700;
+}
+
+code,
+pre,
+kbd,
+samp {
+	font-family: var(--font-mono);
+}
